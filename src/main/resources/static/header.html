@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>KARS - Header</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Modal Login -->
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="close-login">&times;</span>
+        <h2 style="font-weight: bold;   font-family: 'Archivo', sans-serif;">Đăng nhập</h2>
+        <form id="login-form">
+            <label for="login-phone">Số điện thoại</label>
+            <input type="tel" id="login-phone" placeholder="Nhập số điện thoại" required autocomplete="off">
+            <label for="login-password">Mật khẩu</label>
+            <div style="position: relative;">
+                <input type="password" id="login-password" placeholder="Nhập mật khẩu" required autocomplete="off">
+                <span onclick="togglePassword('login-password')" style="position:absolute; top:40%; right:10px; transform:translateY(-50%); cursor:pointer;">
+            <i class="fa fa-eye" aria-hidden="true"></i>
+          </span>
+            </div>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+            <link href="https://fonts.googleapis.com/css2?family=Archivo&display=swap" rel="stylesheet">
+
+            <div class="modal-options">
+                <label><input type="checkbox"> Ghi nhớ đăng nhập</label>
+                <a href="#" class="forgot">Quên mật khẩu?</a>
+            </div>
+
+            <p id="login-error" style="color:red; font-size: 0.9rem;"></p>
+            <button type="submit" class="btn primary" style="width:100%;">Đăng nhập</button>
+            <div class="modal-register">
+                Chưa có tài khoản? <a href="#" id="open-register">Đăng ký ngay</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Register -->
+<div id="register-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="close-register">&times;</span>
+        <h2>Đăng ký</h2>
+        <form id="register-form">
+            <label for="register-name">Họ và tên</label>
+            <input type="text" id="register-name" placeholder="Nhập tên của bạn" required autocomplete="off">
+            <label for="register-phone">Số điện thoại</label>
+            <input type="tel" id="register-phone" placeholder="Nhập số điện thoại" required autocomplete="off">
+
+            <label for="register-password">Mật khẩu</label>
+            <div style="position: relative;">
+                <input type="password" id="register-password" placeholder="Nhập mật khẩu" required autocomplete="off">
+                <span onclick="togglePassword('register-password')" style="position:absolute; top:40%; right:10px; transform:translateY(-50%); cursor:pointer;">            <i class="fa fa-eye" aria-hidden="true"></i>
+</span>
+            </div>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+            <label for="register-confirm">Nhập lại mật khẩu</label>
+
+            <div style="position: relative;">
+                <input type="password" id="register-confirm" placeholder="Nhập lại mật khẩu" required autocomplete="off">
+                <span onclick="togglePassword('register-confirm')" style="position:absolute; top:40%; right:10px; transform:translateY(-50%); cursor:pointer;">
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+
+          </span>
+            </div>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+            <label for="register-sex">Giới tính</label>
+            <select id="register-sex" required>
+                <option value="">-- Giới tinh của bạn --</option>
+                <option value="MALE">Nam</option>
+                <option value="FEMALE">Nữ</option>
+                <option value="OTHER">Khác</option>
+            </select>
+            <input type="hidden" id="register-role" name="role" value="PASSENGER">
+            <p id="register-error" style="color:red; font-size: 0.9rem;"></p>
+            <button type="submit" class="btn primary" style="width:100%;">Đăng ký</button>
+            <div class="modal-register">
+                Đã có tài khoản? <a href="#" id="open-login">Đăng nhập</a>
+            </div>
+            <div id="otp-form" style="display: none;">
+                <h2>Xác thực OTP</h2>
+                <p>Vui lòng nhập mã OTP đã gửi tới số điện thoại của bạn.</p>
+                <input type="text" id="otp-code" placeholder="Nhập mã OTP" required>
+                <p id="otp-error" style="color: red; font-size: 0.9rem;"></p>
+                <button class="btn primary" id="verify-otp-btn" style="width: 100%;">Xác nhận</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!--Sidebar update-->
+<div id="user-sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h3>Thông tin cá nhân</h3>
+        <button id="close-sidebar">&times;</button>
+    </div>
+    <div class="sidebar-content">
+        <p><strong>Tên:</strong><span id="sidebar-name"></span></p>
+        <p><strong>Số điện thoại:</strong><span id="sidebar-phone"></span></p>
+        <p><strong>Giới tính:</strong><span id="sidebar-sex"></span></p>
+        <p><strong>Mật khẩu:</strong>******</p>
+        <button id="update-user-btn">Cập nhật</button>
+        <button id="view-history-btn" style="margin-top: 10px; background: #28a745;">Các chuyến đi đã đặt</button>
+        <div id="trip-history" style="margin-top: 15px; display: none">
+
+            <ul id="trip-history-list"></ul>
+        </div>
+
+        <div id="update-user-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="close-update-user">&times;</span>
+                <h2>Cập nhật thông tin</h2>
+                <form id="update-user-form">
+                    <label for="update-name">Họ tên:</label>
+                    <input type="text" id="update-name" placeholder="Nhập họ tên">
+
+                    <label for="update-sex">Giới tính:</label>
+                    <select id="update-sex">
+                        <option value="MALE">Nam</option>
+                        <option value="FEMALE">Nữ</option>
+                        <option value="OTHER">Khác</option>
+                    </select>
+
+                    <label for="update-password">Mật khẩu mới:</label>
+                    <input type="password" id="update-password" placeholder="Để trống nếu không đổi">
+
+                    <label for="update-password-confirm">Nhập lại mật khẩu mới:</label>
+                    <input type="password" id="update-password-confirm" placeholder="Nhập lại mật khẩu mới">
+
+                    <p id="update-error" style="color:red; font-size:0.9rem;"></p>
+                    <button type="submit" class="btn primary" style="width:100%;">Lưu thay đổi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="booking-history-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px">
+            <span class="close" id="close-booking-history">&times;</span>
+            <h2>Lịch sử đã đặt</h2>
+            <table id="booking-history-table" class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Mã booking</th>
+                    <th>Điểm đón</th>
+                    <th>Điểm đến</th>
+                    <th>Thời gian</th>
+                    <th>Số ghế</th>
+                    <th>Tổng giá</th>
+                    <th>Trạng thái</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">KAR<span class="blue">S</span></div>
+    <nav>
+        <a href="/#">TRANG CHỦ</a>
+        <a href="/search.html">ĐẶT XE</a>
+        <a href="#">DỊCH VỤ</a>
+        <a href="#">VỀ CHÚNG TÔI</a>
+        <a href="#">LIÊN HỆ</a>
+    </nav>
+    <div class="auth">
+        <button class="login">Đăng nhập</button>
+        <button class="register">Đăng ký</button>
+    </div>
+</header>
+
+<style>
+    .user-info {
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Archivo', sans-serif;
+
+    }
+
+    .username {
+        border: 1px solid #ccc;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        font-weight: 500;
+        font-family: 'Archivo', sans-serif;
+        font-weight: bold;
+    }
+
+    .navbar {
+        width: 100%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 48px;
+        height: 64px;
+        box-sizing: border-box;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .logo {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #1a1a1a;
+        font-family: 'Montserrat', Arial, sans-serif;
+    }
+    .logo .blue {
+        color: #2196f3;
+    }
+    nav {
+        display: flex;
+        gap: 32px;
+    }
+    nav a {
+        color: #222;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        font-family: 'Archivo', sans-serif;
+
+    }
+    nav a:hover {
+        color: #2196f3;
+    }
+    .auth {
+        font-weight: bold;
+        display: flex;
+        gap: 12px;
+    }
+    .auth button {
+        background: none;
+        border: none;
+        font: inherit;
+        cursor: pointer;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+
+    }
+    .auth .login:hover {
+        background: #f0f0f0;
+    }
+    .auth .register {
+        background: #2196f3;
+        color: #fff;
+    }
+    .auth .register:hover {
+        background: #1769aa;
+    }
+    @media (max-width: 900px) {
+        .navbar { padding: 0 16px; }
+    }
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 0; top: 0; width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.25);
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background: #fff;
+        border-radius: 18px;
+        padding: 32px 32px 18px 32px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        width: 400px;
+        max-width: 95vw;
+        position: relative;
+        animation: modalShow 0.2s;
+    }
+    @keyframes modalShow {
+        from { transform: translateY(-40px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .close {
+        position: absolute;
+        right: 18px;
+        top: 18px;
+        font-size: 1.6rem;
+        color: #888;
+        cursor: pointer;
+    }
+    .modal-content h2 {
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    .modal-content label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+    }
+    .modal-content input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+        background: #f7f7f7;
+        outline: none;
+        transition: border 0.2s;
+    }
+    .modal-content input:focus {
+        border: 1.5px solid #2196f3;
+        background: #fff;
+    }
+    .modal-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+        font-size: 0.98rem;
+    }
+    .modal-options .forgot {
+        color: #2196f3;
+        text-decoration: none;
+    }
+    .modal-options .forgot:hover {
+        text-decoration: underline;
+    }
+    .btn.primary {
+        background: #2196f3;
+        color: #fff;
+        border: none;
+        padding: 14px 0;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        transition: background 0.2s;
+    }
+    .btn.primary:hover {
+        background: #1769aa;
+    }
+    .modal-register {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 1rem;
+    }
+    .modal-register a {
+        color: #2196f3;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .modal-register a:hover {
+        text-decoration: underline;
+    }
+    @media (max-width: 500px) {
+        .modal-content { padding: 18px 6vw; }
+    }
+</style>
+</body>
+</html>

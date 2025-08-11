@@ -1,0 +1,373 @@
+.user-info {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Archivo', sans-serif;
+}
+
+.username {
+    border: 1px solid #ccc;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-weight: bold;
+    font-family: 'Archivo', sans-serif;
+}
+
+.navbar {
+    width: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.logo .blue {
+    color: #2196f3;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: #222;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    font-family: 'Archivo', sans-serif;
+}
+
+nav a:hover {
+    color: #2196f3;
+}
+
+.auth {
+    font-weight: bold;
+    display: flex;
+    gap: 12px;
+}
+
+.auth button {
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.auth .login:hover {
+    background: #f0f0f0;
+}
+
+.auth .register {
+    background: #2196f3;
+    color: #fff;
+}
+
+.auth .register:hover {
+    background: #1769aa;
+}
+
+@media (max-width: 900px) {
+    .navbar { padding: 0 16px; }
+}
+
+/* ===== Modal chung ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0; top: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.25);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px 32px 18px 32px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    max-width: 95vw;
+    position: relative;
+    animation: modalShow 0.2s;
+}
+
+@keyframes modalShow {
+    from { transform: translateY(-40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    font-size: 1.6rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #f7f7f7;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.modal-content input:focus {
+    border: 1.5px solid #2196f3;
+    background: #fff;
+}
+
+.modal-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 0.98rem;
+}
+
+.modal-options .forgot {
+    color: #2196f3;
+    text-decoration: none;
+}
+
+.modal-options .forgot:hover {
+    text-decoration: underline;
+}
+
+.btn.primary {
+    background: #2196f3;
+    color: #fff;
+    border: none;
+    padding: 14px 0;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    transition: background 0.2s;
+}
+
+.btn.primary:hover {
+    background: #1769aa;
+}
+
+.modal-register {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+.modal-register a {
+    color: #2196f3;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.modal-register a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .modal-content { padding: 18px 6vw; }
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 350px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    transition: right 0.3s ease-in-out;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Archivo', sans-serif;
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+.sidebar-header {
+    position: relative;
+    padding: 16px 20px;
+    background: #2196f3;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+#close-sidebar {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+#close-sidebar:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.sidebar-content {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-content p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+.sidebar-content strong {
+    color: #333;
+}
+
+.sidebar-content button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#update-user-btn {
+    background: #2196f3;
+    color: white;
+}
+
+#update-user-btn:hover {
+    background: #1769aa;
+}
+
+#view-history-btn {
+    background: #28a745;
+    color: white;
+}
+
+#view-history-btn:hover {
+    background: #1e7e34;
+}
+
+#update-user-form input,
+#update-user-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #f7f7f7;
+    outline: none;
+    transition: border 0.2s;
+}
+
+#update-user-form select:focus {
+    border: 1.5px solid #2196f3;
+    background: #fff;
+}
+
+#update-user-form button {
+    background: #2196f3;
+    color: white;
+    width: 100%;
+}
+
+#update-user-form button:hover {
+    background: #1769aa;
+}
+
+/* ===== Modal hiển thị lịch sử booking ===== */
+#booking-history-modal .modal-content {
+    width: 80%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+#booking-history-modal h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+#booking-history-modal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+#booking-history-modal table th,
+#booking-history-modal table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+#booking-history-modal table th {
+    background: #2196f3;
+    color: white;
+    font-weight: bold;
+}
+
+#booking-history-modal table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#booking-history-modal table tr:hover {
+    background-color: #f1f1f1;
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ - KARS</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/header.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .trip-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trip-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .book-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .trip-card:hover .trip-image {
+            opacity: 0.4;
+        }
+
+        .trip-card:hover .book-button {
+            opacity: 1;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 64px;
+        }
+        .hero .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(20, 40, 80, 0.55);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            padding: 48px 24px 0 24px;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        .hero-content .blue {
+            color: #2196f3;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            color: #e0e0e0;
+            font-weight: 400;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 48px;
+            align-items: stretch;
+        }
+        .hero-buttons .btn[data-role="PASSENGER"] {
+            width: 256px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn.primary {
+            background: #2196f3;
+            color: #fff;
+        }
+        .btn.primary:hover {
+            background: #1769aa;
+        }
+        .btn.secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+        .btn.secondary:hover {
+            background: #fff;
+            color: #2196f3;
+        }
+        .trip-card {
+            width: 300px;
+            background: #fff;
+            margin: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .trip-card:hover {
+            transform: translateY(-4px);
+        }
+        .trip-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .trip-content {
+            padding: 16px;
+        }
+        .trip-content h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        .trip-content p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .features {
+            display: flex;
+            gap: 32px;
+            margin-top: 24px;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+        .feature {
+            background: rgba(255,255,255,0.13);
+            border-radius: 16px;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            min-width: 220px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            margin-right: 8px;
+        }
+        .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-right: 18px;
+        }
+        .blue-bg { background: #2196f3; color: #fff; }
+        .green-bg { background: #43a047; color: #fff; }
+        .purple-bg { background: #8e24aa; color: #fff; }
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .feature-desc {
+            font-size: 0.98rem;
+            color: #e0e0e0;
+        }
+        @media (max-width: 900px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .features { flex-direction: column; gap: 18px; }
+            .feature { min-width: unset; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<script>
+    fetch('/header.html')
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById('header-placeholder').innerHTML = html;
+
+            const script = document.createElement('script');
+            script.src = '/js/header.js';
+            script.onload = () => {
+                setTimeout(() => {
+                    if (typeof loadUserProfile === 'function') {
+                        loadUserProfile(); // ← Quan trọng
+                    }
+                }, 100);
+            };
+            document.body.appendChild(script);
+        });
+
+</script>
+   <main style="margin-top:64px;">
+    <section class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>
+                Di chuyển <span class="blue">thông minh</span><br>
+                mọi lúc mọi nơi
+            </h1>
+            <p>Đặt xe nhanh chóng, an toàn và tiện lợi với KARS. Hàng ngàn tài xế sẵn sàng phục vụ bạn 24/7.</p>
+            <div class="hero-buttons" id="register-buttons">
+                <button class="btn primary register" data-role="PASSENGER">Đăng ký cá nhân</button>
+                <button class="btn secondary register" data-role="BUSINESS">Đăng ký doanh nghiệp</button>
+
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <div class="icon blue-bg"><span>🕒</span></div>
+                    <div>
+                        <div class="feature-title">Nhanh chóng</div>
+                        <div class="feature-desc">Đặt xe chỉ trong 2 phút</div>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="icon green-bg"><span>✅</span></div>
+                    <div>
+                        <div class="feature-title">An toàn</div>
+                        <div class="feature-desc">Tài xế được xác minh</div>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="icon purple-bg"><span>💰</span></div>
+                    <div>
+                        <div class="feature-title">Tiết kiệm</div>
+                        <div class="feature-desc">Giá cả hợp lý nhất</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #f5f5f5; padding: 48px 24px;">
+        <h2 style="text-align: center; color: #333;">Tuyến đường phổ biến</h2>
+        <div id="popular-trips" style="display: flex; flex-wrap: wrap; justify-content: center; margin-top: 32px;">
+            <!-- Các thẻ tuyến đường sẽ được render ở đây -->
+        </div>
+    </section>
+
+</main>
+<div id="footer-placeholder"></div>
+<script>
+    fetch('/footer.html')
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById('footer-placeholder').innerHTML = html;
+        })
+        .catch(err => console.error("Không thể tải footer:", err));
+</script>
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/api/trips/popular')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById("popular-trips");
+                container.innerHTML = "";
+
+                // Map vehicleType (từ DB) → ảnh
+                const vehicleImageMap = {
+                    "Thaco Town": "thaco.jpg",
+                    "Ford Transit": "fordtransit.jpg",
+                    "Mazda 3": "mazda3.jpg",
+
+                    // thêm các loại khác nếu có
+                };
+
+                data.forEach((trip) => {
+                    const imageName = vehicleImageMap[trip.vehicleType] || "mynigga.jpg";
+
+                    const card = document.createElement("div");
+                    card.className = "trip-card";
+
+                    card.innerHTML = `
+                    <img src="/${imageName}" alt="Ảnh phương tiện" class="trip-image"
+                         onerror="this.onerror=null; this.src='/images/default.jpg';">
+                    <button class="book-button" onclick="window.location.href='/booking.html/${trip.tripId}'">Đặt xe</button>
+
+                    <div class="trip-content">
+                        <h3>${trip.departureLocation} → ${trip.arrivalLocation}</h3>
+                        <p><strong>Loại xe:</strong> ${trip.vehicleType}</p>
+                        <p><srong>Giá:</srong> ${trip.price.toLocaleString('vi-VN')} đ</p>
+                    </div>
+                `;
+
+                    container.appendChild(card);
+                });
+            })
+            .catch(error => {
+                console.error("Lỗi khi tải danh sách tuyến đường phổ biến:", error);
+            });
+    });
+
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Ẩn nút đăng ký nếu đã đăng nhập (dựa vào token)
+        const token = localStorage.getItem("accessToken");
+        const registerDiv = document.getElementById("register-buttons");
+        if (token && registerDiv) {
+            registerDiv.style.display = "none";
+        }
+    });
+</script>
+
+
+
+
+</html>

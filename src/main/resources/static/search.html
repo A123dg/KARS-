@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt xe nhanh</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/search.css">
+</head>
+<body>
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>
+    fetch('/header.html')
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById('header-placeholder').innerHTML = html;
+
+            const script = document.createElement('script');
+            script.src = '/js/header.js';
+
+            script.onload = () => {
+                // Chờ hàm loadUserProfile xuất hiện trong global scope
+                setTimeout(() => {
+                    if (typeof loadUserProfile === 'function') {
+                        loadUserProfile();
+                    } else {
+                        console.warn('Hàm loadUserProfile chưa sẵn sàng.');
+                    }
+                }, 100); // delay nhẹ để đảm bảo JS đã tải xong
+            };
+
+
+            document.body.appendChild(script);
+        });
+</script>
+
+<!-- Form tìm kiếm -->
+<div class="form-container">
+    <div class="form-title">Đặt xe nhanh chóng</div>
+    <div class="form-subtitle">Chỉ cần vài bước đơn giản để có chuyến đi tốt</div>
+
+    <form id="searchForm" style="position: relative">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="seat" class="form-label">Loại xe</label>
+                <input type="number" class="form-control" id="seat" placeholder="Nhập loại xe (vd: 4 chỗ)">
+            </div>
+            <div class="col-md-6">
+                <label for="departureDate" class="form-label">Ngày đi</label>
+                <input type="date" class="form-control" id="departureDate">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="pickupLocation" class="form-label">Điểm đón</label>
+            <input type="text" class="form-control" id="pickupLocation" placeholder="Nhập địa chỉ điểm đón">
+        </div>
+
+        <div class="mb-3">
+            <label for="arrivalLocation" class="form-label">Điểm đến</label>
+            <input type="text" class="form-control" id="arrivalLocation" placeholder="Nhập địa chỉ điểm đến">
+        </div>
+
+        <div class="mb-4">
+            <label for="departureTime" class="form-label">Giờ đi</label>
+            <input type="time" class="form-control" id="departureTime">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Tìm chuyến đi</button>
+    </form>
+</div>
+
+<!-- Kết quả tìm kiếm -->
+<div class="container mt-4" id="tripResults"></div>
+
+<script src="/js/search.js"></script>
+<div id="footer-placeholder"></div>
+<script>
+    fetch('/footer.html')
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById('footer-placeholder').innerHTML = html;
+        })
+        .catch(err => console.error("Không thể tải footer:", err));
+</script>
+</body>
+</html>

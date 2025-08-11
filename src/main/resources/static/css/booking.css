@@ -1,0 +1,127 @@
+body { background-color: #f8f9fa; }
+.booking-card {
+    max-width: 600px; margin: 30px auto; background: #fff;
+    border-radius: 10px; padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.trip-header {
+    display: flex; gap: 15px; background: #0d6efd; color: white;
+    padding: 15px; border-radius: 8px;
+}
+.trip-header img {
+    width: 120px; border-radius: 8px; object-fit: cover;
+}
+.trip-info { flex: 1; }
+.trip-info h5 { margin-bottom: 5px; }
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px; /* Ẩn mặc định */
+    width: 350px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    transition: right 0.3s ease-in-out;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Archivo', sans-serif;
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+/* Header */
+.sidebar-header {
+    position: relative;
+    padding: 16px 20px;
+    background: #2196f3;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+#close-sidebar {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+#close-sidebar:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+/* Nội dung */
+.sidebar-content {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-content p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+.sidebar-content strong {
+    color: #333;
+}
+
+/* Nút chức năng */
+.sidebar-content button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#update-user-btn {
+    background: #2196f3;
+    color: white;
+}
+
+#update-user-btn:hover {
+    background: #1769aa;
+}
+
+#view-history-btn {
+    background: #28a745;
+    color: white;
+}
+
+#view-history-btn:hover {
+    background: #1e7e34;
+}
+
+/* Form cập nhật */
+#update-user-form input,
+#update-user-form select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#update-user-form button {
+    background: #2196f3;
+    color: white;
+    width: 100%;
+}
+
+#update-user-form button:hover {
+    background: #1769aa;
+}
