@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bus Company</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-bus"></i> Admin</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#users" class="nav-link" data-section="users">
+                        <i class="fas fa-users"></i> Quản lý người dùng
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#trips" class="nav-link" data-section="trips">
+                        <i class="fas fa-route"></i> Quản lý chuyến xe
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#bookings" class="nav-link" data-section="bookings">
+                        <i class="fas fa-ticket-alt"></i> Quản lý đặt vé
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#vehicles" class="nav-link" data-section="vehicles">
+                        <i class="fas fa-truck"></i> Quản lý xe
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#drivers" class="nav-link" data-section="drivers">
+                        <i class="fas fa-user-tie"></i> Quản lý tài xế
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-section="reports">
+                        <i class="fas fa-chart-bar"></i> Báo cáo
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span id="admin-name">Admin</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card users">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-number" id="total-users">0</div>
+                        <div class="stat-label">Tổng người dùng</div>
+                    </div>
+                    <div class="stat-card trips">
+                        <i class="fas fa-route"></i>
+                        <div class="stat-number" id="total-trips">0</div>
+                        <div class="stat-label">Chuyến xe</div>
+                    </div>
+                    <div class="stat-card bookings">
+                        <i class="fas fa-ticket-alt"></i>
+                        <div class="stat-number" id="total-bookings">0</div>
+                        <div class="stat-label">Đặt vé</div>
+                    </div>
+                    <div class="stat-card revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div class="stat-number" id="total-revenue">0</div>
+                        <div class="stat-label">Doanh thu (VNĐ)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users" class="content-section">
+                <div class="section-header">
+                    <h3>Quản lý người dùng</h3>
+                    <button class="add-btn" onclick="showAddUserForm()">
+                        <i class="fas fa-plus"></i> Thêm người dùng
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên</th>
+                                <th>Số điện thoại</th>
+                                <th>Vai trò</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="loading">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Trips Section -->
+            <div id="trips" class="content-section">
+                <div class="section-header">
+                    <h3>Quản lý chuyến xe</h3>
+                    <button class="add-btn" onclick="showAddTripForm()">
+                        <i class="fas fa-plus"></i> Thêm chuyến xe
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="trips-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Điểm đi</th>
+                                <th>Điểm đến</th>
+                                <th>Thời gian khởi hành</th>
+                                <th>Giá vé</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="loading">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div id="bookings" class="content-section">
+                <div class="section-header">
+                    <h3>Quản lý đặt vé</h3>
+                </div>
+                <div class="table-container">
+                    <table id="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Người dùng</th>
+                                <th>Chuyến xe</th>
+                                <th>Số ghế</th>
+                                <th>Ngày đặt</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="loading">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Vehicles Section -->
+            <div id="vehicles" class="content-section">
+                <div class="section-header">
+                    <h3>Quản lý xe</h3>
+                    <button class="add-btn" onclick="showAddVehicleForm()">
+                        <i class="fas fa-plus"></i> Thêm xe
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="vehicles-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Biển số</th>
+                                <th>Loại xe</th>
+                                <th>Số ghế</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="loading">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Drivers Section -->
+            <div id="drivers" class="content-section">
+                <div class="section-header">
+                    <h3>Quản lý tài xế</h3>
+                    <button class="add-btn" onclick="showAddDriverForm()">
+                        <i class="fas fa-plus"></i> Thêm tài xế
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="drivers-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên</th>
+                                <th>Số điện thoại</th>
+                                <th>Bằng lái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="loading">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="content-section">
+                <div class="section-header">
+                    <h3>Báo cáo</h3>
+                </div>
+                <div class="table-container">
+                    <p>Chức năng báo cáo sẽ được implement sau.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src ="/js/admin.js"></script>
+</body>
+
+</html>
