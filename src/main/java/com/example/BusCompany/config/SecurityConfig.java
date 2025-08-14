@@ -29,14 +29,14 @@ public class SecurityConfig {
                 )
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/user/**", "/api/booking/**").authenticated()
-
                         // Các API public
                         .requestMatchers(
                                 "/api/auth/login",
                                 "/api/auth/register",
                                 "/api/auth/introspect",
-                                "/h2-console/**",
+
                                 "/api/trips/popular",
                                 "/booking/search",
                                 "/api/trips/search",

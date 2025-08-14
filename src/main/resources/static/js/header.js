@@ -239,7 +239,6 @@ function showUserInfo(user) {
         }
     });
 
-    // Nút xem lịch sử booking
     const viewBookingBtn = document.getElementById('view-history-btn');
     if (viewBookingBtn) {
         viewBookingBtn.addEventListener('click', () => {

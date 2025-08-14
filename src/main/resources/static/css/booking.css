@@ -16,7 +16,7 @@ body { background-color: #f8f9fa; }
 .sidebar {
     position: fixed;
     top: 0;
-    right: -350px; /* Ẩn mặc định */
+    right: -350px;
     width: 350px;
     height: 100%;
     background: #ffffff;
@@ -32,7 +32,6 @@ body { background-color: #f8f9fa; }
     right: 0;
 }
 
-/* Header */
 .sidebar-header {
     position: relative;
     padding: 16px 20px;
